@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://bifef31jdx5c"]
+
+[ext_resource type="Script" uid="uid://bkb4fmko44ymi" path="res://generate_grid.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bunihfho6m7wp" path="res://ball.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bermo51mr74jl" path="res://peg.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://dq7fiijme88cl" path="res://static_body_2d.gd" id="4_1bvp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(16, 656.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(14, 655)
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_0xm2m")
+
+[node name="Ball" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(183, 5)
+
+[node name="Peg" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(-254, 120)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+script = ExtResource("4_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-9, 322.25)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(391, 317.5)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+offset_left = 341.0
+offset_top = 47.0
+offset_right = 381.0
+offset_bottom = 87.0
+
+[node name="Score" type="Label" parent="PanelContainer"]
+modulate = Color(1, 0, 1, 1)
+layout_mode = 2
+text = "0"
+metadata/_edit_use_anchors_ = true
+
+[node name="Goal" type="Label" parent="PanelContainer"]
+layout_mode = 2
+text = "8"
+horizontal_alignment = 2
+
+[node name="Divide" type="Label" parent="PanelContainer"]
+layout_mode = 2
+text = "/"
+horizontal_alignment = 1
