@@ -1,0 +1,2 @@
+# nubbysstolenfactory
+THIS IS JUST A FAN GAME, DON'T SLIME ME, ITS NOT EVEN THAT GOOD
