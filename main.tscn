@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bifef31jdx5c"]
+[gd_scene load_steps=8 format=3 uid="uid://bifef31jdx5c"]
 
 [ext_resource type="Script" uid="uid://bkb4fmko44ymi" path="res://generate_grid.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bunihfho6m7wp" path="res://ball.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://bermo51mr74jl" path="res://peg.tscn" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://dq7fiijme88cl" path="res://static_body_2d.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cryac68remqvn" path="res://background.png" id="5_lquwl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(16, 656.5)
@@ -14,8 +15,13 @@ size = Vector2(14, 655)
 [node name="main" type="Node2D"]
 script = ExtResource("1_0xm2m")
 
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(192.49998, 324)
+scale = Vector2(1.3345069, 1)
+texture = ExtResource("5_lquwl")
+
 [node name="Ball" parent="." instance=ExtResource("1_ig7tw")]
-position = Vector2(183, 5)
+position = Vector2(183, 29)
 
 [node name="Peg" parent="." instance=ExtResource("3_h2yge")]
 position = Vector2(-254, 120)
@@ -25,6 +31,12 @@ script = ExtResource("4_1bvp3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(-9, 322.25)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(190.99995, -8)
+rotation = 1.5707964
+scale = Vector2(0.9412368, 0.6394383)
 shape = SubResource("RectangleShape2D_h2yge")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
@@ -38,12 +50,12 @@ offset_right = 381.0
 offset_bottom = 87.0
 
 [node name="Score" type="Label" parent="PanelContainer"]
-modulate = Color(1, 0, 1, 1)
 layout_mode = 2
 text = "0"
 metadata/_edit_use_anchors_ = true
 
 [node name="Goal" type="Label" parent="PanelContainer"]
+modulate = Color(1, 0, 1, 1)
 layout_mode = 2
 text = "8"
 horizontal_alignment = 2

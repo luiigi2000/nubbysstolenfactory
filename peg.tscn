@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dq7fiijme88cl" path="res://static_body_2d.gd" id="1_y34qd"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_p68sm"]
+[sub_resource type="SphereMesh" id="SphereMesh_y34qd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y34qd"]
 
@@ -11,7 +11,7 @@ script = ExtResource("1_y34qd")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="."]
 scale = Vector2(30, 30)
-mesh = SubResource("SphereMesh_p68sm")
+mesh = SubResource("SphereMesh_y34qd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 scale = Vector2(1.5, 1.5)
@@ -24,7 +24,7 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("CircleShape2D_y34qd")
 
 [node name="Label" type="Label" parent="."]
-modulate = Color(1, 0, 1, 1)
+modulate = Color(0, 0, 0, 1)
 offset_left = -20.0
 offset_top = -12.0
 offset_right = 20.0

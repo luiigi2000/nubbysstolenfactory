@@ -7,6 +7,9 @@ var new_indexes = []
 var size := 10
 var pos := Vector2(75,300)
 var positions = []
+var line = Line2D.new()
+var line_debounce = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	peg_setup()
@@ -14,14 +17,34 @@ func _ready() -> void:
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-	
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and line_debounce:
+		line.clear_points()
+		line.add_point($Ball.position)
+		line.add_point(get_global_mouse_position())
+		add_child(line)
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			$Ball.freeze = false
+			$Ball.apply_impulse(($Ball.position-line.get_point_position(1)) * -3.5)
+			line_debounce = false
+	else:
+		line.clear_points()
+
 func peg_setup():
-	$Ball.position = Vector2(randi_range(0, get_viewport_rect().size.x), 10)
+	$Ball.position = Vector2(randi_range(0, get_viewport_rect().size.x), 27)
+	$Ball.freeze = true
 	indexes.shuffle()
 	Global.points.shuffle()
 	for i in len(Global.points):
 		new_indexes.push_front(indexes[i])
+	var two_count = randi_range(3,10)
+	for i in range(25):
+		if i not in new_indexes and two_count>=0:
+			Global.points.append(2)
+			Global.temp_points.append(2)
+			new_indexes.insert(randi_range(0,len(new_indexes)), i)
+			two_count-=1
+	print(new_indexes)
+	
 	var count = 0
 	var point_index = 0
 	for w in length:
@@ -30,7 +53,9 @@ func peg_setup():
 				var clone = $Peg.duplicate()
 				clone.position = pos
 				clone.set_meta("Points", Global.points[point_index])
-				clone.get_child(3).text = str(clone.get_meta("Points"))
+				if Global.peg_info.has(clone.get_meta("Points")):
+					clone.get_node("MeshInstance2D").modulate = Global.peg_info[clone.get_meta("Points")]
+					clone.get_node("Label").text = str(clone.get_meta("Points"))
 				add_child(clone)
 				Global.clones.push_front(clone)
 				pos.x += size + (size * 5)
@@ -42,7 +67,7 @@ func peg_setup():
 	
 func draw_lives():
 	var siz = 35
-	var pos = Vector2(get_viewport_rect().size.x - (Global.lives * siz) + (2*Global.lives), siz/2)
+	pos = Vector2(get_viewport_rect().size.x - (Global.lives * siz) + (2*Global.lives), siz/2)
 	
 	for i in Global.lives:
 		var mesh = MeshInstance2D.new()
@@ -53,7 +78,7 @@ func draw_lives():
 		var shader = Shader.new()
 		shader.code = """
 		shader_type canvas_item;
-		uniform vec4 color : source_color = vec4(0.8, 0.8, 0.8, 1.0);
+		uniform vec4 color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 		void fragment() {
 		    COLOR = color;
 		}

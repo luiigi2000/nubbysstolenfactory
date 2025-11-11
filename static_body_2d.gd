@@ -20,6 +20,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		else:
 			Global.score += get_meta("Points")/2
 		set_meta("Points", get_meta("Points")/2)
+		if get_meta("Points") != 0:
+			$MeshInstance2D.modulate = Global.peg_info[get_meta("Points")]
 		$Label.text = str(get_meta("Points"))
 		$"../PanelContainer/Score".text = str(Global.score)
 		if get_meta("Points") <= 0:

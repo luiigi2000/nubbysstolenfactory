@@ -1,7 +1,6 @@
 extends RigidBody2D
-#MAKE IT SO YOU DONT RELOAD SCENE, INSTEAD DRAW GRID IS A GLOBAL FUNCTION PERHAPS OR SMTHN LIKE THAT 
 
-# Called when the node enters the scene tree for the first time.
+# SEE IF YOU CAN CREATE A GRADIENT TEXTURE SO I DONT HAVE TO MAKE SEPARATE IMAGES, JUST REGULAR BALL WITH NUMBER AND COLOR FROM {color:..., number:...}
 func _ready() -> void:
 	$"../PanelContainer/Goal".text = str(Global.goal)
 
@@ -32,6 +31,9 @@ func _process(delta: float) -> void:
 			Global.goal *= 1.25
 		else:
 			Global.lives -= 1
+			for i in Global.temp_points:
+				if i in Global.points:
+					Global.points.erase(i)
 		Global.score = 0	
 		get_tree().reload_current_scene()
 		
